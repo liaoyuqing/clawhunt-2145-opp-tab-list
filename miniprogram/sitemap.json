@@ -1,0 +1,9 @@
+{
+  "desc": "member space mini program sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

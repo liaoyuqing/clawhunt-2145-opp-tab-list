@@ -1,0 +1,25 @@
+{
+  "name": "clawhunt-2145-mini-resource-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat native mini program (TypeScript + TDesign): member space platform 商机 tab list view pages/resource/index with resource card flow, debounced search, type switch, sort, cursor pagination and mock transport.",
+  "license": "MIT",
+  "scripts": {
+    "gen:env": "node scripts/gen-env.mjs",
+    "build:npm": "node scripts/build-npm.mjs",
+    "make:assets": "node scripts/make-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:verbose": "vitest run --reporter=verbose",
+    "verify": "npm run build:npm && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "miniprogram-api-typings": "5.3.1",
+    "typescript": "5.7.2",
+    "vitest": "5.1.2"
+  }
+}

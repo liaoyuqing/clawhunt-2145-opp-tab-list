@@ -1,0 +1,14 @@
+.detail {
+  padding: 48rpx;
+}
+
+.detail__title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.detail__id {
+  margin-top: 16rpx;
+  color: #8a8f99;
+  font-size: 26rpx;
+}

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "商机",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "resource-card": "../../components/resource-card/index"
+  }
+}

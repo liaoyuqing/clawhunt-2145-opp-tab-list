@@ -1,0 +1,50 @@
+<view class="rc" id="resource-card" bind:tap="onTap">
+  <view class="rc__head">
+    <t-tag
+      id="card-type-badge"
+      theme="{{card.typeTheme}}"
+      variant="light"
+      size="small"
+      shape="round"
+    >
+      {{card.typeLabel}}
+    </t-tag>
+    <t-tag
+      id="card-category-tag"
+      theme="default"
+      variant="light-outline"
+      size="small"
+      shape="round"
+    >
+      {{card.category}}
+    </t-tag>
+  </view>
+
+  <view class="rc__title" id="card-title">{{card.title}}</view>
+  <view class="rc__summary" id="card-summary">{{card.summary}}</view>
+
+  <view class="rc__industry">
+    <t-tag
+      id="card-industry-tag"
+      theme="primary"
+      variant="light"
+      size="small"
+      shape="round"
+    >
+      {{card.industry}}
+    </t-tag>
+    <view class="rc__score" id="card-match-score" wx:if="{{showScore}}">匹配度 {{card.matchScore}}</view>
+  </view>
+
+  <view class="rc__foot">
+    <view class="rc__publisher">
+      <text class="rc__publisher-name" id="card-publisher">{{card.publisherShortName}}</text>
+      <text class="rc__publisher-street" id="card-street">{{card.publisherStreet}}</text>
+    </view>
+    <view class="rc__meta">
+      <text class="rc__views" id="card-views">{{card.viewCountText}}</text>
+      <text class="rc__dot">·</text>
+      <text class="rc__time" id="card-time">{{card.relativeTime}}</text>
+    </view>
+  </view>
+</view>

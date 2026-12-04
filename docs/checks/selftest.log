@@ -1,0 +1,31 @@
+$ ticket 2145 self-test
+cwd: ASCII workspace copy of the repo (identical sources to the delivered repo)
+each block: command, real exit code, real last line of stdout, plus the result line that carries the count
+
+command: npm install
+exit_code: 0
+last_line:   run `npm fund` for details
+
+command: npm run build:npm
+exit_code: 0
+last_line: [build-npm] files 1191, bytes 1533408
+
+command: npm run typecheck
+exit_code: 0
+last_line: > tsc --noEmit
+
+command: npm test
+exit_code: 0
+result_line: Tests  88 passed (88)
+files_line: Test Files  8 passed (8)
+last_line:    Duration  3.06s (tests 91%, import 5%, transform 3%, worker 1%)
+
+command: node scripts/negative-control.mjs
+exit_code: 0
+result_line: Tests  12 passed (12)
+last_line: [negative-control] log written to C:\tmp\v2145\docs\checks\negative-control.log
+
+command: node scripts/mutation-check.mjs
+exit_code: 0
+result_line: mutation-check result: PASS (all 6 mutations turned the suite red)
+last_line: [mutation-check] log written to C:\tmp\v2145\docs\checks\mutation-check.log

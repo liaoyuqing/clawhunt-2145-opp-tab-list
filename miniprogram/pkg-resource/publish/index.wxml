@@ -1,0 +1,4 @@
+<view class="publish">
+  <view class="publish__title">发布资源</view>
+  <view class="publish__text" id="publish-page">已进入发布页</view>
+</view>

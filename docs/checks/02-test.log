@@ -1,0 +1,124 @@
+$ ticket 2145 test evidence
+cwd: ASCII workspace copy of the repo (sources byte identical to the delivered repo)
+
+command: npm run build:npm
+exit_code: 0
+last_line: [build-npm] files 1191, bytes 1533408
+
+command: npx tsc --noEmit
+exit_code: 0
+stdout_lines: 0
+last_line: (no output)
+
+command: npx vitest run --reporter=verbose
+exit_code: 0
+per_file:
+  ✓ tests/page-contract.spec.ts > page registration > registers the resource list page in the app entry 3ms
+  ✓ tests/page-contract.spec.ts > page registration > registers the TDesign components and the resource card 1ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the skeleton region 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the card list region 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the no-result region with the clear-filters action 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the load-more region 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the search box, the filter button and the view switch 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the search history with a single clear action 0ms
+  ✓ tests/page-contract.spec.ts > the page template renders the four regions > renders the floating publish button 0ms
+  ✓ tests/page-contract.spec.ts > the resource card component > renders every field of the card 0ms
+  ✓ tests/page-contract.spec.ts > the resource card component > clamps the title to two lines 0ms
+  ✓ tests/page-contract.spec.ts > the resource card component > only shows the match score when the page asks for it 0ms
+  ✓ tests/page-contract.spec.ts > the page script wires the events > handles the pull-down refresh and the reach-bottom event 0ms
+  ✓ tests/page-contract.spec.ts > the page script wires the events > handles the search input and the search confirm 0ms
+  ✓ tests/page-contract.spec.ts > the page script wires the events > handles the publish button through the controller 0ms
+  ✓ tests/verification.spec.ts > AC4: the certification gate in front of publishing > lets a certified user through 2ms
+  ✓ tests/verification.spec.ts > AC4: the certification gate in front of publishing > asks an unverified user to certify 0ms
+  ✓ tests/verification.spec.ts > AC4: the certification gate in front of publishing > navigates to the publish page for a certified user 1ms
+  ✓ tests/verification.spec.ts > AC4: the certification gate in front of publishing > prompts instead of navigating for an unverified user 0ms
+  ✓ tests/resource-query.spec.ts > search keyword rules > requires at least 2 characters 2ms
+  ✓ tests/resource-query.spec.ts > search keyword rules > normalises the keyword 0ms
+  ✓ tests/resource-query.spec.ts > search keyword rules > debounces with a 500ms window 0ms
+  ✓ tests/resource-query.spec.ts > AC3: search history keeps at most 10 entries and can be cleared > caps the history at 10 entries 1ms
+  ✓ tests/resource-query.spec.ts > AC3: search history keeps at most 10 entries and can be cleared > puts the newest keyword first and de-duplicates 1ms
+  ✓ tests/resource-query.spec.ts > AC3: search history keeps at most 10 entries and can be cleared > ignores a blank keyword 0ms
+  ✓ tests/resource-query.spec.ts > AC3: search history keeps at most 10 entries and can be cleared > clears the history in one action 0ms
+  ✓ tests/resource-query.spec.ts > AC2: the match score sort is only offered to certified users > hides the match score option for a guest 0ms
+  ✓ tests/resource-query.spec.ts > AC2: the match score sort is only offered to certified users > shows all three options for a certified user 0ms
+  ✓ tests/resource-query.spec.ts > AC2: the match score sort is only offered to certified users > keeps the declared order of the sort options 0ms
+  ✓ tests/resource-query.spec.ts > AC2: the match score sort is only offered to certified users > offers the three type switch options 0ms
+  ✓ tests/resource-query.spec.ts > filtering and sorting > filters by direction 0ms
+  ✓ tests/resource-query.spec.ts > filtering and sorting > matches the keyword in the title, summary, category, industry and publisher 0ms
+  ✓ tests/resource-query.spec.ts > filtering and sorting > combines the keyword and the direction filter 0ms
+  ✓ tests/resource-query.spec.ts > filtering and sorting > sorts by latest, hot and match score 0ms
+  ✓ tests/resource-query.spec.ts > filtering and sorting > does not mutate the input array 0ms
+  ✓ tests/resource-query.spec.ts > relative publish time > renders minutes, hours and days 1ms
+  ✓ tests/resource-query.spec.ts > relative publish time > falls back to a date after a month 0ms
+  ✓ tests/resource-query.spec.ts > relative publish time > returns an empty string for a broken date 0ms
+  ✓ tests/resource-query.spec.ts > resource card view model > carries the type badge, the category, the publisher and the relative time 0ms
+  ✓ tests/resource-query.spec.ts > resource card view model > labels the demand direction 0ms
+  ✓ tests/resource-query.spec.ts > cursor pagination > slices a page and hands out the next cursor 0ms
+  ✓ tests/resource-query.spec.ts > cursor pagination > continues from the cursor 0ms
+  ✓ tests/resource-query.spec.ts > cursor pagination > ends with a null cursor 0ms
+  ✓ tests/resource-query.spec.ts > cursor pagination > decodes a broken cursor to the first page 0ms
+  ✓ tests/resource-query.spec.ts > filter counter > counts the selected conditions 0ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > raises ConfigError when a required variable is missing 2ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > raises ConfigError when a required variable is blank 0ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > names every missing key 1ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > applies no default value 0ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > returns the trimmed values when the environment is complete 0ms
+  ✓ tests/config.spec.ts > configuration comes from the environment only > the committed environment record carries no value 0ms
+  ✓ tests/mock-data.spec.ts > the mock dataset is fictional and complete > holds 20 records with both directions 2ms
+  ✓ tests/mock-data.spec.ts > the mock dataset is fictional and complete > gives every record the fields the card needs 3ms
+  ✓ tests/mock-data.spec.ts > the mock dataset is fictional and complete > uses unique ids 0ms
+  ✓ tests/mock-data.spec.ts > the mock transport > paginates with a cursor 16ms
+  ✓ tests/mock-data.spec.ts > the mock transport > filters by keyword 15ms
+  ✓ tests/mock-data.spec.ts > the mock transport > returns nothing for the empty scenario keyword 15ms
+  ✓ tests/mock-data.spec.ts > the demo scenarios > normalises an unknown scenario to the list 0ms
+  ✓ tests/mock-data.spec.ts > the demo scenarios > marks only the guest scenario as unverified 0ms
+  ✓ tests/resource-controller.spec.ts > first load > shows the skeleton while loading and the list afterwards 14ms
+  ✓ tests/resource-controller.spec.ts > first load > appends the next page when the bottom is reached 30ms
+  ✓ tests/resource-controller.spec.ts > first load > does not load another page when there is none left 47ms
+  ✓ tests/resource-controller.spec.ts > AC2: the guest state has no match score sort option > offers only latest and hot 16ms
+  ✓ tests/list-state.spec.ts > list regions > shows the skeleton only for the very first load 2ms
+  ✓ tests/list-state.spec.ts > list regions > shows the list once a card is held 0ms
+  ✓ tests/list-state.spec.ts > list regions > shows the empty state when the first load found nothing 0ms
+  ✓ tests/list-state.spec.ts > list regions > shows the load-more indicator while a follow-up page is fetched 0ms
+  ✓ tests/list-state.spec.ts > list regions > hides the load-more indicator when there is no further page 0ms
+  ✓ tests/list-state.spec.ts > empty hint > mentions the keyword, the filter or both 0ms
+  ✓ tests/list-state.spec.ts > filter counter > counts categories, industries and the match score condition 0ms
+  ✓ tests/resource-controller.spec.ts > AC2: the guest state has no match score sort option > refuses to switch to the match score sort for a guest 15ms
+  ✓ tests/resource-controller.spec.ts > AC2: the guest state has no match score sort option > offers the match score sort for a certified user 15ms
+  ✓ tests/resource-controller.spec.ts > AC3: the search history is cached, capped at 10 and cleared in one action > stores the keyword in the local cache 15ms
+  ✓ tests/resource-controller.spec.ts > AC3: the search history is cached, capped at 10 and cleared in one action > caps the cached history at 10 entries 15ms
+  ✓ tests/resource-controller.spec.ts > AC3: the search history is cached, capped at 10 and cleared in one action > clears the cached history in one action 16ms
+  ✓ tests/debounce.spec.ts > debounce > calls the function once after the window 568ms
+  ✓ tests/resource-controller.spec.ts > search behaviour > does not search below the minimum length 576ms
+  ✓ tests/debounce.spec.ts > debounce > can be cancelled 563ms
+  ✓ tests/debounce.spec.ts > debounce > can be flushed 0ms
+  ✓ tests/resource-controller.spec.ts > search behaviour > searches after the debounce window 610ms
+  ✓ tests/resource-controller.spec.ts > search behaviour > collapses repeated input into a single search 623ms
+  ✓ tests/resource-controller.spec.ts > AC4: the publish button asks an unverified user to certify > shows the certification prompt and does not navigate 16ms
+  ✓ tests/resource-controller.spec.ts > AC4: the publish button asks an unverified user to certify > navigates to the publish page for a certified user 16ms
+  ✓ tests/resource-controller.spec.ts > card navigation and empty state > opens the detail page with the resource id 15ms
+  ✓ tests/resource-controller.spec.ts > card navigation and empty state > shows the empty state for a query that matches nothing 16ms
+  ✓ tests/resource-controller.spec.ts > card navigation and empty state > clears the filters from the empty state 47ms
+  ✓ tests/resource-controller.spec.ts > filter counter and the list / map switch > shows the number of selected filter conditions 31ms
+  ✓ tests/resource-controller.spec.ts > filter counter and the list / map switch > keeps the map view out of scope but reports it 16ms
+Test Files  8 passed (8)
+Tests  88 passed (88)
+last_line: Duration  3.02s (tests 93%, import 4%, transform 2%, worker 1%)
+
+command: npx vitest run --config vitest.negative.config.mts --reporter=verbose
+exit_code: 0
+  ✓ tests/negative/negative-control.spec.ts > negative control: the search history cap > the broken variant keeps more than 10 entries 2ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the search history cap > the correct variant stays at the limit 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the match score option > the broken variant offers the match score to a guest 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the match score option > the correct variant hides it from a guest 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the minimum keyword length > the broken variant accepts a single character 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the minimum keyword length > the correct variant rejects it 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the relative publish time > the broken variant returns an absolute date 2ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the relative publish time > the correct variant returns the relative text 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the certification gate > the broken variant lets an unverified user through 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the certification gate > the correct variant blocks the unverified user 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the filter counter > the broken variant counts one condition only 0ms
+  ✓ tests/negative/negative-control.spec.ts > negative control: the filter counter > the correct variant counts every condition 0ms
+  Test Files  1 passed (1)
+  Tests  12 passed (12)
+last_line: Duration  287ms (transform 41%, import 34%, tests 15%, worker 10%)

@@ -1,0 +1,73 @@
+$ ticket 2145 simulator evidence
+tool: WeChat DevTools CLI (wechatide), isolation slot dsh-3
+project: the repo opened in the DevTools simulator
+note: every entry below is a real observation from the simulator, the page data was read with
+      automation_page_action getData / automation_evaluate and the screenshots were saved under
+      docs/screenshots/
+
+[1] scenario=list — normal list
+route: pages/resource/index?scenario=list
+observed loading=false, empty=false, total=20, cards.length=8 (first page of the cursor pagination)
+observed first card: res-010 文创产品打样与小批量生产 / 我有资源 / 技术合作 / 112 次浏览 / 30 分钟前
+screenshot: docs/screenshots/ac1-list.png
+
+[2] scenario=skeleton — first screen skeleton
+route: pages/resource/index?scenario=skeleton
+observed loading=true, cards.length=0, empty=false (the first fetch is held open)
+screenshot: docs/screenshots/ac1-skeleton.png
+
+[3] scenario=empty — no result
+route: pages/resource/index?scenario=empty
+observed loading=false, cards.length=0, total=0, empty=true, emptyHint=暂时还没有资源
+screenshot: docs/screenshots/ac1-empty.png
+
+[4] scenario=loading — load more
+route: pages/resource/index?scenario=loading
+observed after the first page: cards.length=8, loadingMore=false
+scrolled the list to the bottom (automation_viewport_action pageScrollTo), the reach-bottom event fired
+observed after the scroll: cards.length=8, loadingMore=true (the second fetch is held open)
+element #loading-more measured 390 x 17.3, i.e. it is laid out on the screen
+screenshot: docs/screenshots/ac1-loading-more.png
+
+[5] scenario=match — match score sorting
+route: pages/resource/index?scenario=match
+observed certified=true, sort=match, sortOptions=[最新, 热门, 匹配度]
+observed cards sorted by descending match score: 95, 93, 92 ...
+screenshot: docs/screenshots/ac1-match-sort.png
+
+[6] scenario=guest — AC2 the guest state has no match score sort option
+route: pages/resource/index?scenario=guest
+observed certified=false
+observed sortOptions.data = [ {value:latest,label:最新}, {value:hot,label:热门} ] — no 匹配度 entry
+screenshot: docs/screenshots/ac2-guest-sort-options.png
+
+[7] scenario=list — AC3 the search history keeps at most 10 entries
+route: pages/resource/index?scenario=list
+drove the real confirm handler twelve times with distinct keywords through the page instance
+observed after the twelfth confirm: history.length=10, history[0]=电池材料, the two oldest keywords
+are no longer present (a hard cap of 10 with newest first)
+screenshot: docs/screenshots/ac3-history-capped-10.png
+
+[8] AC3 one-tap clear of the search history
+tapped the #clear-history action that the history panel renders while it is open
+observed after the tap: history.length=0
+screenshot: docs/screenshots/ac3-history-cleared.png
+
+[9] scenario=guest — AC4 the publish button asks an unverified user to certify
+route: pages/resource/index?scenario=guest
+tapped #publish-button, the page handler is onPublishTap (typeof onPublishTap === 'function')
+hooked wx.showToast and wx.navigateTo on the running instance to record the calls
+observed recorded toasts: [完成企业认证后即可发布资源]
+observed recorded navigations: [] (the jump to the publish page did not happen)
+screenshot: docs/screenshots/ac4-guest-publish-toast.png (the toast is visible on the screen)
+
+[10] start-up configuration gate
+opened the app with no environment record, the simulator console reported
+      ConfigError: missing required environment variables: RESOURCE_API_BASE_URL, RESOURCE_API_ENV
+      thrown from loadConfig in app.ts onLaunch — i.e. a missing variable aborts start-up instead of
+      falling back to a default value, as required
+no other error line was present in the console buffer for the list scenario
+
+[11] console health on the list scenario
+queried the console buffer with a filter for error lines other than the deliberate ConfigError above
+result: none — the list page itself raises no runtime error

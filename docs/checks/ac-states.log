@@ -1,0 +1,21 @@
+AC编号|状态项|期望值|实测值|证据文件
+AC1|正常列表截图|存在，首屏 8 张卡片|loading=false，cards=8，total=20|docs/screenshots/ac1-list.png
+AC1|首屏骨架截图|存在，骨架可见|loading=true，cards=0|docs/screenshots/ac1-skeleton.png
+AC1|无结果截图|存在，含清空筛选|empty=true，emptyHint=暂时还没有资源|docs/screenshots/ac1-empty.png
+AC1|加载更多截图|存在，加载中可见|cards=8，loadingMore=true|docs/screenshots/ac1-loading-more.png
+AC1|匹配度排序截图|存在，按匹配度降序|sort=match，首卡匹配度 95|docs/screenshots/ac1-match-sort.png
+AC2|游客态排序选项数|2|2|docs/screenshots/ac2-guest-sort-options.png
+AC2|游客态是否出现匹配度|否|否|docs/checks/simulator.log
+AC2|单元测试断言|通过|通过|tests/resource-query.spec.ts
+AC3|搜索历史上限|10|10|docs/screenshots/ac3-history-capped-10.png
+AC3|搜索历史去重最新在前|是|是|tests/resource-query.spec.ts
+AC3|一键清空后条数|0|0|docs/screenshots/ac3-history-cleared.png
+AC3|单元测试断言|通过|通过|tests/resource-controller.spec.ts
+AC4|未认证点发布是否提示|提示认证|提示：完成企业认证后即可发布资源|docs/screenshots/ac4-guest-publish-toast.png
+AC4|未认证点发布是否跳转|否|否，navigateTo 零次|docs/checks/simulator.log
+AC4|已认证点发布是否跳转|是|是，跳 /pkg-resource/publish/index|tests/resource-controller.spec.ts
+AC4|单元测试断言|通过|通过|tests/verification.spec.ts
+S3|配置缺失是否报错|ConfigError，无默认值|ConfigError: missing required environment variables|tests/config.spec.ts
+S3|正向用例总数|全部通过|8 文件 / 88 用例通过|docs/checks/selftest.log
+S3|反向对照|故意错误实现必须判红|12 用例通过（含判红断言）|docs/checks/negative-control.log
+S3|变异测试|改坏实现后正向套件变红|6 个变异全部变红|docs/checks/mutation-check.log

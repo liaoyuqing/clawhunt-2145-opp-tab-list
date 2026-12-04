@@ -1,0 +1,145 @@
+<!--
+  Opportunity tab page (pages/resource/index).
+  The four regions are mutually exclusive: first screen skeleton, card list, no-result
+  empty state and the load-more indicator.
+-->
+<view class="page">
+  <!-- Search area: the search box, the history panel and the sort / filter row. -->
+  <view class="search-area">
+    <view class="search-row">
+      <view class="search-box" id="resource-search" bind:tap="onToggleHistory">
+        <t-icon name="search" size="36rpx" color="#9aa0a8" />
+        <input
+          class="search-input"
+          value="{{searchValue}}"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <view class="search-hint" wx:if="{{!searchValue}}">搜索资源关键词</view>
+        <view class="search-clear" id="search-clear" wx:if="{{searchValue}}" catch:tap="onClearSearch">
+          <t-icon name="close-circle-filled" size="32rpx" color="#c5c8cd" />
+        </view>
+      </view>
+      <view class="filter-btn" id="filter-button" bind:tap="onFilterTap">
+        <t-icon name="filter" size="36rpx" color="#222222" />
+        <view class="filter-btn__badge" id="filter-count" wx:if="{{filterCount > 0}}">{{filterCount}}</view>
+      </view>
+    </view>
+
+    <!-- Search history: at most 10 entries, cleared in one action. -->
+    <view class="history" id="search-history" wx:if="{{historyOpen && history.length > 0}}">
+      <view class="history__head">
+        <text class="history__title">搜索历史</text>
+        <view class="history__clear" id="clear-history" bind:tap="onClearHistory">清空</view>
+      </view>
+      <view class="history__list">
+        <view
+          class="history__item"
+          wx:for="{{history}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bind:tap="onHistoryTap"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Type switch and sorting. -->
+    <view class="toolbar">
+      <view class="segment">
+        <view
+          class="segment__item"
+          wx:for="{{directionOptions}}"
+          wx:key="value"
+          data-value="{{item.value}}"
+          bind:tap="onDirectionTap"
+        >
+          <text class="segment__text {{direction === item.value ? 'segment__text--active' : ''}}">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="view-switch">
+        <view
+          class="view-switch__item"
+          data-value="list"
+          bind:tap="onViewModeTap"
+        >
+          <t-icon name="view-list" size="32rpx" color="{{viewMode === 'list' ? '#0052d9' : '#8a8f99'}}" />
+        </view>
+        <view
+          class="view-switch__item"
+          data-value="map"
+          bind:tap="onViewModeTap"
+        >
+          <t-icon name="location" size="32rpx" color="{{viewMode === 'map' ? '#0052d9' : '#8a8f99'}}" />
+        </view>
+      </view>
+    </view>
+
+    <!-- Sorting; the match score option only exists for certified users. -->
+    <view class="sort-row" id="sort-row">
+      <view
+        class="sort-item"
+        wx:for="{{sortOptions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bind:tap="onSortTap"
+      >
+        <text class="sort-item__text {{sort === item.value ? 'sort-item__text--active' : ''}}">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- First screen skeleton. -->
+  <view class="skeleton-list" id="skeleton-list" wx:if="{{loading && cards.length === 0}}">
+    <view class="skeleton-card" wx:for="{{[1, 2, 3, 4]}}" wx:key="*this">
+      <view class="skeleton-line skeleton-line--short"></view>
+      <view class="skeleton-line skeleton-line--title"></view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-line skeleton-line--medium"></view>
+    </view>
+  </view>
+
+  <!-- Card list. -->
+  <view class="card-list" id="card-list" wx:if="{{cards.length > 0}}">
+    <resource-card
+      wx:for="{{cards}}"
+      wx:key="id"
+      card="{{item}}"
+      show-score="{{certified}}"
+      data-id="{{item.id}}"
+      bind:tap="onCardTap"
+    />
+  </view>
+
+  <!-- No result empty state. -->
+  <view class="no-result" id="no-result" wx:if="{{empty}}">
+    <t-icon name="info-circle" size="72rpx" color="#c5c8cd" />
+    <view class="no-result__text" id="no-result-text">{{emptyHint}}</view>
+    <t-button
+      theme="light"
+      size="small"
+      id="clear-filters"
+      bind:tap="onClearFilters"
+    >
+      清空筛选
+    </t-button>
+  </view>
+
+  <!-- Load more indicator. -->
+  <view class="loading-more" id="loading-more" wx:if="{{loadingMore && hasMore}}">
+    <view class="loading-more__dot"></view>
+    <text class="loading-more__text">加载中...</text>
+  </view>
+
+  <view class="list-end" id="list-end" wx:if="{{!loadingMore && cards.length > 0 && !hasMore}}">
+    没有更多了
+  </view>
+
+  <!-- Floating publish button. -->
+  <view class="publish-fab" id="publish-button" bind:tap="onPublishTap">
+    <t-icon name="add" size="40rpx" color="#ffffff" />
+    <text class="publish-fab__text">发布</text>
+  </view>
+</view>

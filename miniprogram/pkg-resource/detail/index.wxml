@@ -1,0 +1,4 @@
+<view class="detail">
+  <view class="detail__title">资源详情</view>
+  <view class="detail__id">id: {{resourceId}}</view>
+</view>

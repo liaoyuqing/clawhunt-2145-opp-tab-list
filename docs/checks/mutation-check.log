@@ -1,0 +1,90 @@
+$ node scripts/mutation-check.mjs
+reverse control: every mutation must run the four step cycle break -> red -> restore -> green
+
+=== mutation: AC3 the search history cap becomes 20 entries ===
+file: miniprogram/utils/resource-query.ts
+break: "export const SEARCH_HISTORY_LIMIT = 10;" -> "export const SEARCH_HISTORY_LIMIT = 20;"
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  2 failed | 6 passed (8)
+  Tests  2 failed | 86 passed (88)
+  FAIL  tests/resource-controller.spec.ts > AC3: the search history is cached, capped at 10 and cleared in one action > caps the cached history at 10 entries
+    AssertionError: expected 14 to be 10 // Object.is equality
+  FAIL  tests/resource-query.spec.ts > AC3: search history keeps at most 10 entries and can be cleared > caps the history at 10 entries
+    AssertionError: expected 20 to be 10 // Object.is equality
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+=== mutation: AC2 the match score option is offered to a guest ===
+file: miniprogram/utils/resource-query.ts
+break: "  return SORT_OPTIONS.filter((option) => option.value !== MATCH_SORT);" -> "  return SORT_OPTIONS.slice();"
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  2 failed | 6 passed (8)
+  Tests  2 failed | 86 passed (88)
+  FAIL  tests/resource-controller.spec.ts > AC2: the guest state has no match score sort option > offers only latest and hot
+    AssertionError: expected [ 'latest', 'hot', 'match' ] to deeply equal [ 'latest', 'hot' ]
+  FAIL  tests/resource-query.spec.ts > AC2: the match score sort is only offered to certified users > hides the match score option for a guest
+    AssertionError: expected [ 'latest', 'hot', 'match' ] to deeply equal [ 'latest', 'hot' ]
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+=== mutation: AC4 the certification gate in front of publishing is removed ===
+file: miniprogram/controller/resource-controller.ts
+break: "    if (!this.state.certified) {" -> "    if (false) {"
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  1 failed | 7 passed (8)
+  Tests  1 failed | 87 passed (88)
+  FAIL  tests/resource-controller.spec.ts > AC4: the publish button asks an unverified user to certify > shows the certification prompt and does not navigate
+    AssertionError: expected +0 to be 1 // Object.is equality
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+=== mutation: the minimum keyword length becomes one character ===
+file: miniprogram/utils/resource-query.ts
+break: "return normalizeKeyword(raw).length >= SEARCH_MIN_LENGTH;" -> "return normalizeKeyword(raw).length >= 1;"
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  2 failed | 6 passed (8)
+  Tests  2 failed | 86 passed (88)
+  FAIL  tests/resource-controller.spec.ts > search behaviour > does not search below the minimum length
+    AssertionError: expected '加' to be '' // Object.is equality
+  FAIL  tests/resource-query.spec.ts > search keyword rules > requires at least 2 characters
+    AssertionError: expected true to be false // Object.is equality
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+=== mutation: the relative publish time becomes an absolute date ===
+file: miniprogram/utils/resource-query.ts
+break: "    return Math.floor(diff / DAY_MS) + ' 天前';" -> "    const date = new Date(then);"
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  1 failed | 7 passed (8)
+  Tests  2 failed | 86 passed (88)
+  FAIL  tests/resource-query.spec.ts > relative publish time > renders minutes, hours and days
+    AssertionError: expected '2026-12-01' to be '3 天前' // Object.is equality
+  FAIL  tests/resource-query.spec.ts > resource card view model > carries the type badge, the category, the publisher and the relative time
+    AssertionError: expected '2026-12-01' to be '3 天前' // Object.is equality
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+=== mutation: the page always renders the match score ===
+file: miniprogram/pages/resource/index.wxml
+break: "show-score="{{certified}}"" -> "show-score="{{true}}""
+red: exit_code=1 (expected non-zero)  OK
+  Test Files  1 failed | 7 passed (8)
+  Tests  1 failed | 87 passed (88)
+  FAIL  tests/page-contract.spec.ts > the page template renders the four regions > renders the card list region
+    AssertionError: expected '<!--\n  Opportunity tab page (pages/r…' to contain 'show-score="{{certified}}"'
+restore: byte identical=true  OK
+green: exit_code=0 (expected zero)  OK
+  Test Files  8 passed (8)
+  Tests  88 passed (88)
+
+mutation-check result: PASS (6 mutations, every one turned the suite red and returned to green)
