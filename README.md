@@ -173,10 +173,11 @@ node scripts/mutation-check.mjs       # 变异测试：6 处破坏，正向套�
 | `npx vitest run` | 0 | 8 files / 88 tests passed |
 | `node scripts/negative-control.mjs` | 0 | 12 tests passed |
 | `node scripts/mutation-check.mjs` | 0 | 6 个变异全部使正向套件变红 |
+| `node scripts/test-evidence.mjs` | 0 | 生成 `docs/checks/02-test.log`（逐文件用例数 + `Tests 88 passed (88)`） |
 
 反向对照不是「没崩」：`tests/negative/` 里故意构造「历史不封顶」「匹配度对游客可见」「认证据
 形同虚设」等错误实现，断言一致性判定必须返回错误；`scripts/mutation-check.mjs` 直接改坏
-`SEARCH_HISTORY_LIMIT`、`visibleSortOptions`、`onPublishTap` 的认证分支、最短关键字长度、
+`SEARCH_HISTORY_LIMIT`、`visibleSortOptions`、`onPublishTap` 传给 `resolvePublishAction` 的认证态、最短关键字长度、
 相对时间与页面 `show-score` 绑定，验证正向套件确实会变红，跑完逐字节还原源文件。
 
 ## 取证材料

@@ -94,8 +94,8 @@ const mutations = [
   {
     name: 'AC4 the certification gate in front of publishing is removed',
     file: 'miniprogram/controller/resource-controller.ts',
-    from: "    if (!this.state.certified) {\n      this.host.toast('完成企业认证后即可发布资源');\n      return;\n    }",
-    to: '    if (false) {\n      return;\n    }',
+    from: 'const action = resolvePublishAction(this.state.certified);',
+    to: 'const action = resolvePublishAction(true);',
   },
   {
     name: 'the minimum keyword length becomes one character',

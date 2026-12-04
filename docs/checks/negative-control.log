@@ -7,7 +7,7 @@ exit_code=0
 
 [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
 [2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
-[2m   Start at [22m 11:48:36
-[2m   Duration [22m 296ms[2m (import 40%, transform 30%, tests 17%, worker 12%)[22m
+[2m   Start at [22m 12:58:44
+[2m   Duration [22m 258ms[2m (import 40%, transform 30%, tests 18%, worker 12%)[22m
 
 

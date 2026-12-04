@@ -25,6 +25,7 @@ import {
   type FilterState,
 } from '../utils/list-state';
 import { createDebounce, type Debounced } from '../utils/debounce';
+import { resolvePublishAction } from '../utils/verification';
 import {
   appendSearchHistory,
   clearStoredSearchHistory,
@@ -253,13 +254,14 @@ export class ResourceListController {
     this.host.navigate('/pkg-resource/detail/index?id=' + encodeURIComponent(id));
   }
 
-  /** The floating publish button was tapped. */
+  /** The floating publish button was tapped: ensureVerified comes first (AC4). */
   onPublishTap(): void {
-    if (!this.state.certified) {
-      this.host.toast('完成企业认证后即可发布资源');
+    const action = resolvePublishAction(this.state.certified);
+    if (action.kind === 'navigate') {
+      this.host.navigate(action.url);
       return;
     }
-    this.host.navigate('/pkg-resource/publish/index');
+    this.host.toast(action.message);
   }
 
   /** The current state, for the tests. */

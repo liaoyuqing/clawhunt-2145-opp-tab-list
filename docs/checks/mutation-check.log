@@ -33,7 +33,7 @@ green: exit_code=0 (expected zero)  OK
 
 === mutation: AC4 the certification gate in front of publishing is removed ===
 file: miniprogram/controller/resource-controller.ts
-break: "    if (!this.state.certified) {" -> "    if (false) {"
+break: "const action = resolvePublishAction(this.state.certified);" -> "const action = resolvePublishAction(true);"
 red: exit_code=1 (expected non-zero)  OK
   Test Files  1 failed | 7 passed (8)
   Tests  1 failed | 87 passed (88)
